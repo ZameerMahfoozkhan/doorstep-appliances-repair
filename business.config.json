@@ -1,0 +1,33 @@
+{
+  "previewMode": true,
+  "business": {
+    "tradingName": "Doorstep Appliances Repair",
+    "tagline": "Reliable Appliance Repair at Your Doorstep",
+    "industry": "Household Appliance Repair and Maintenance",
+    "natureOfBusiness": "Appliance Repair and Maintenance",
+    "country": "India",
+    "currency": "INR",
+    "phoneDisplay": "+91 9580659559",
+    "phoneHref": "tel:+919580659559",
+    "phoneDigits": "919580659559",
+    "legalEnterpriseName": "Pending",
+    "proprietorName": "Pending",
+    "udyamRegistrationNumber": "Pending",
+    "registeredAddress": "Pending",
+    "cityState": "Pending",
+    "pinCode": "Pending",
+    "officialEmail": "Pending",
+    "operatingHours": "Pending",
+    "serviceCoverageAreas": "Pending",
+    "inspectionAndVisitingCharges": "Pending",
+    "repairWarrantyTerms": "Pending",
+    "serviceDeliveryModel": "Pending",
+    "independentServiceProvider": true,
+    "whatsappAvailable": false,
+    "whatsappLink": "https://wa.me/919580659559",
+    "finalDomain": "Pending",
+    "policyEffectiveDate": "Pending",
+    "googleMapsEmbedUrl": "",
+    "analyticsEnabled": false
+  }
+}
