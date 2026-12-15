@@ -28,6 +28,7 @@
     "finalDomain": "https://doorstep-appliances-repair.vercel.app",
     "policyEffectiveDate": "15 December 2026",
     "googleMapsEmbedUrl": "",
-    "analyticsEnabled": false
+    "analyticsEnabled": true,
+    "gtmContainerId": "GTM-KQK8W6TN"
   }
 }
