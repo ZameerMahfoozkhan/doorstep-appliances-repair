@@ -16,6 +16,7 @@ doorstep-appliances-repair/
 ├── terms-and-conditions.html   # Terms and Conditions
 ├── refund-policy.html          # Cancellation and Refund Policy
 ├── disclaimer.html             # Independent Service Provider & legal disclaimers
+├── thank-you.html              # Confirmation page after Formspree enquiry submission
 ├── 404.html                    # Custom error page
 ├── assets/
 │   ├── css/style.css           # Shared design system & self-hosted @font-face rules

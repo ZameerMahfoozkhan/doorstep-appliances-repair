@@ -33,7 +33,7 @@ const PUBLIC_PAGES = [
   'disclaimer.html'
 ];
 
-const ALL_HTML = [...PUBLIC_PAGES, '404.html'];
+const ALL_HTML = [...PUBLIC_PAGES, 'thank-you.html', '404.html'];
 
 const REQUIRED_FIELDS_FOR_PRODUCTION = [
   'legalEnterpriseName',
@@ -264,7 +264,7 @@ function main() {
       ? 'Any applicable workmanship or spare-part warranty terms are communicated prior to repair and noted on the service receipt'
       : b.repairWarrantyTerms,
     serviceDeliveryModel: isPending(b.serviceDeliveryModel)
-      ? 'Direct coordination via customer support (+91 9580659559), with technician assignment and receipt details confirmed upon booking'
+      ? 'Direct coordination via phone (+91 9580659559), with technician assignment and receipt details confirmed upon booking'
       : b.serviceDeliveryModel,
     policyEffectiveDate: isPending(b.policyEffectiveDate) ? '' : b.policyEffectiveDate
   };
@@ -281,8 +281,8 @@ function main() {
       `<body data-whatsapp-available="${b.whatsappAvailable ? 'true' : 'false'}">`
     );
 
-    // Sync robots meta (keep 404 non-indexable always)
-    if (fileName !== '404.html') {
+    // Sync robots meta (keep thank-you and 404 non-indexable always)
+    if (fileName !== '404.html' && fileName !== 'thank-you.html') {
       const robotsContent = indexingEnabled ? 'index, follow' : 'noindex, nofollow';
       html = html.replace(
         /<meta name="robots" content="[^"]*" data-robots-meta>/i,

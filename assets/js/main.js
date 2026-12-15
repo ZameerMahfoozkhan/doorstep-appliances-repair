@@ -1,8 +1,8 @@
 /**
  * Doorstep Appliances Repair — Shared Site Scripts
  * Handles mobile menu drawer, FAQ accordions, pre-selected service links,
- * dynamic copyright year, and accessible service enquiry validation
- * (with config-driven WhatsApp or telephone booking fallback).
+ * dynamic copyright year, and Formspree enquiry validation/submission
+ * with redirect to thank-you.html and telephone fallback on failure.
  */
 (function () {
   'use strict';
@@ -10,6 +10,8 @@
   var PHONE_DISPLAY = '+91 9580659559';
   var PHONE_HREF = 'tel:+919580659559';
   var WHATSAPP_BASE = 'https://wa.me/919580659559';
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xeakknlp';
+  var THANK_YOU_URL = 'thank-you.html';
 
   function isWhatsappEnabled() {
     return document.body && document.body.getAttribute('data-whatsapp-available') === 'true';
@@ -103,7 +105,6 @@
     var selectEl = document.getElementById('enquiry-appliance');
     if (!selectEl) return;
 
-    // Check URL query param (?service=...)
     if (window.URLSearchParams) {
       var params = new URLSearchParams(window.location.search);
       var fromQuery = params.get('service');
@@ -112,7 +113,6 @@
       }
     }
 
-    // Bind homepage "Book Service" card buttons
     var cardBookButtons = document.querySelectorAll('[data-book-service]');
     for (var i = 0; i < cardBookButtons.length; i++) {
       cardBookButtons[i].addEventListener('click', function () {
@@ -139,7 +139,7 @@
     return /^[6-9]\d{9}$/.test(digits) ? digits : null;
   }
 
-  /* 6. Service Enquiry Form */
+  /* 6. Service Enquiry Form (Formspree Submission + Thank You Redirect + Fallback) */
   function initEnquiryForm() {
     var form = document.getElementById('service-enquiry-form');
     if (!form) return;
@@ -155,21 +155,12 @@
     var resultBox = document.getElementById('enquiry-result');
     var submitBtn = document.getElementById('enquiry-submit-btn');
 
-    // Prevent past appointment dates
     if (dateEl) {
       var now = new Date();
       var yyyy = now.getFullYear();
       var mm = String(now.getMonth() + 1).padStart(2, '0');
       var dd = String(now.getDate()).padStart(2, '0');
       dateEl.setAttribute('min', yyyy + '-' + mm + '-' + dd);
-    }
-
-    // Update submit button wording cleanly depending on WhatsApp confirmation state
-    var whatsappActive = isWhatsappEnabled();
-    if (submitBtn) {
-      submitBtn.textContent = whatsappActive
-        ? 'Continue to WhatsApp'
-        : 'Prepare Service Request';
     }
 
     function showError(msg, focusEl) {
@@ -191,6 +182,65 @@
         errorBox.textContent = '';
         errorBox.classList.remove('is-visible');
       }
+    }
+
+    function renderFallbackSummary(messageText) {
+      if (!resultBox) return;
+      resultBox.innerHTML = '';
+
+      var heading = document.createElement('h3');
+      heading.style.marginBottom = '6px';
+      heading.textContent = 'Alternative Contact Summary';
+
+      var intro = document.createElement('p');
+      intro.style.marginBottom = '8px';
+      intro.style.fontSize = '0.92rem';
+      intro.textContent = 'You can also call ' + PHONE_DISPLAY + ' directly and share your request details below so we can check availability and applicable charges.';
+
+      var pre = document.createElement('pre');
+      pre.className = 'form-result__summary';
+      pre.textContent = messageText;
+
+      var actions = document.createElement('div');
+      actions.className = 'form-result__actions';
+
+      var callLink = document.createElement('a');
+      callLink.className = 'btn btn--primary btn--sm';
+      callLink.href = PHONE_HREF;
+      callLink.textContent = 'Call ' + PHONE_DISPLAY;
+      actions.appendChild(callLink);
+
+      if (isWhatsappEnabled()) {
+        var waLink = document.createElement('a');
+        waLink.className = 'btn btn--teal btn--sm';
+        waLink.href = WHATSAPP_BASE + '?text=' + encodeURIComponent(messageText);
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.textContent = 'Continue to WhatsApp';
+        actions.appendChild(waLink);
+      }
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn--secondary btn--sm';
+      copyBtn.textContent = 'Copy Summary';
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(messageText).then(function () {
+            copyBtn.textContent = 'Copied';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Summary';
+            }, 2500);
+          });
+        }
+      });
+      actions.appendChild(copyBtn);
+
+      resultBox.appendChild(heading);
+      resultBox.appendChild(intro);
+      resultBox.appendChild(pre);
+      resultBox.appendChild(actions);
+      resultBox.classList.add('is-visible');
     }
 
     form.addEventListener('submit', function (event) {
@@ -220,23 +270,19 @@
         return;
       }
 
-      if (locality.length < 3) {
+      if (!locality || locality.length < 3) {
         showError('Please enter your locality or 6-digit PIN code.', localityEl);
         return;
       }
 
-      if (problem.length < 8) {
-        showError('Please briefly describe the appliance problem (at least 8 characters).', problemEl);
-        return;
-      }
-
       if (!consentEl || !consentEl.checked) {
-        showError('Please review and accept the Privacy Policy consent checkbox before continuing.', consentEl);
+        showError('Please review and accept the Privacy Policy consent checkbox before submitting.', consentEl);
         return;
       }
 
       var formattedDate = preferredDate || 'Flexible / To be discussed';
-      var messageLines = [
+      var formattedProblem = problem || 'Not specified';
+      var messageText = [
         'Hello Doorstep Appliances Repair,',
         '',
         'I would like to request an appliance repair service.',
@@ -245,74 +291,53 @@
         'Phone: +91 ' + validMobile,
         'Appliance: ' + appliance,
         'Locality: ' + locality,
-        'Problem: ' + problem,
+        'Problem: ' + formattedProblem,
         'Preferred Date: ' + formattedDate,
         '',
         'Please confirm service availability and applicable charges.'
-      ];
-      var messageText = messageLines.join('\n');
+      ].join('\n');
 
-      if (!resultBox) return;
-      resultBox.innerHTML = '';
+      var endpoint = form.getAttribute('action') || FORMSPREE_ENDPOINT;
+      var formData = new FormData(form);
+      formData.set('customerName', name);
+      formData.set('customerPhone', '+91 ' + validMobile);
+      formData.set('problemDescription', formattedProblem);
+      formData.set('preferredDate', formattedDate);
+      formData.set('sourcePage', window.location.pathname || '/');
 
-      var heading = document.createElement('h3');
-      heading.style.marginBottom = '6px';
-      heading.textContent = whatsappActive
-        ? 'Your Request Is Ready for WhatsApp'
-        : 'Service Request Summary Prepared';
-
-      var intro = document.createElement('p');
-      intro.style.marginBottom = '8px';
-      intro.style.fontSize = '0.92rem';
-      intro.textContent = whatsappActive
-        ? 'Review your request summary below and click "Continue to WhatsApp" to send it. An appointment is confirmed only after we review availability and respond.'
-        : 'Telephone booking is currently active. Please call ' + PHONE_DISPLAY + ' and share the summary below so we can check service availability and applicable charges.';
-
-      var pre = document.createElement('pre');
-      pre.className = 'form-result__summary';
-      pre.textContent = messageText;
-
-      var actions = document.createElement('div');
-      actions.className = 'form-result__actions';
-
-      if (whatsappActive) {
-        var waLink = document.createElement('a');
-        waLink.className = 'btn btn--teal btn--sm';
-        waLink.href = WHATSAPP_BASE + '?text=' + encodeURIComponent(messageText);
-        waLink.target = '_blank';
-        waLink.rel = 'noopener noreferrer';
-        waLink.textContent = 'Continue to WhatsApp';
-        actions.appendChild(waLink);
+      var defaultBtnText = submitBtn ? submitBtn.textContent : 'Submit Service Request';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting Request...';
       }
 
-      var callLink = document.createElement('a');
-      callLink.className = whatsappActive ? 'btn btn--secondary btn--sm' : 'btn btn--primary btn--sm';
-      callLink.href = PHONE_HREF;
-      callLink.textContent = 'Call ' + PHONE_DISPLAY;
-      actions.appendChild(callLink);
-
-      var copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'btn btn--secondary btn--sm';
-      copyBtn.textContent = 'Copy Summary';
-      copyBtn.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(messageText).then(function () {
-            copyBtn.textContent = 'Copied';
-            setTimeout(function () {
-              copyBtn.textContent = 'Copy Summary';
-            }, 2500);
-          });
+      fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json'
         }
-      });
-      actions.appendChild(copyBtn);
-
-      resultBox.appendChild(heading);
-      resultBox.appendChild(intro);
-      resultBox.appendChild(pre);
-      resultBox.appendChild(actions);
-      resultBox.classList.add('is-visible');
-      resultBox.focus();
+      })
+        .then(function (response) {
+          if (response.ok) {
+            window.location.assign(THANK_YOU_URL);
+            return null;
+          }
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            var serverMsg = (data && Array.isArray(data.errors) && data.errors.length)
+              ? data.errors.map(function (e) { return e.message; }).join(' ')
+              : 'We could not submit the online form right now. Please call ' + PHONE_DISPLAY + ' directly.';
+            throw new Error(serverMsg);
+          });
+        })
+        .catch(function (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultBtnText;
+          }
+          showError(err && err.message ? err.message : 'Unable to send your request online. Please call ' + PHONE_DISPLAY + ' directly.');
+          renderFallbackSummary(messageText);
+        });
     });
   }
 

@@ -29,6 +29,7 @@
     "policyEffectiveDate": "15 December 2026",
     "googleMapsEmbedUrl": "",
     "analyticsEnabled": true,
-    "gtmContainerId": "GTM-KQK8W6TN"
+    "gtmContainerId": "GTM-KQK8W6TN",
+    "formspreeEndpoint": "https://formspree.io/f/xeakknlp"
   }
 }
