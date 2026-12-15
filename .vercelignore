@@ -1,0 +1,5 @@
+*.pdf
+scripts/
+BUSINESS_DETAILS_REQUIRED.md
+README.md
+business.config.json

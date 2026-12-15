@@ -1,4 +1,4 @@
-# Development preview mode: indexing is disabled until business details are verified.
-# Run `node scripts/sync-config.mjs --verify-production` after updating business.config.json.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://doorstep-appliances-repair.vercel.app/sitemap.xml

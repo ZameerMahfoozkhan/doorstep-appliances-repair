@@ -1,69 +1,38 @@
-# Business Details Required Before Launch
+# Business Details & Google Ads Verification Checklist
 
-This website is currently running in **Development Preview** mode (`previewMode: true` in `business.config.json`). Search engine indexing is disabled (`noindex, nofollow` and `Disallow: /` in `robots.txt`) until all essential business details below are confirmed and populated.
-
-Do **not** publish this website for Google Ads campaigns or Google Ads Advertiser / Business Operations Verification while any required item remains `Pending`.
+The static website is configured for production hosting at **https://doorstep-appliances-repair.vercel.app** (`indexingEnabled: true`, `robots.txt` `Allow: /`, live `sitemap.xml`, canonical URLs, and Open Graph metadata).
 
 ---
 
-## 1. Centralized Configuration File
+## 1. Confirmed & Populated Details (`business.config.json`)
 
-All pending details live in one file: `business.config.json`.
+- **Trading Name:** `Doorstep Appliances Repair`
+- **Customer Support Phone:** `+91 9580659559`
+- **Legal Enterprise Name:** `DOORSTEP APPLIANCES REPAIR` (from `udhyam certificate.pdf`)
+- **Udyam Registration Number:** `UDYAM-UP-71-0072510` (Micro Enterprise — Services; NIC `95221`)
+- **Registered Business Address:** `Sitarampurwa, VTC: Phoolpur, PO: Phoolpur, Block: Sidhauli, Sitapur, Uttar Pradesh - 261302, India`
+- **Official Business Email:** `virendrakumar20052002@gmail.com`
+- **Production Domain (`finalDomain`):** `https://doorstep-appliances-repair.vercel.app`
+- **Policy Effective Date (`policyEffectiveDate`):** `15 December 2026`
 
-Once confirmed by the business owner, update `business.config.json` and run:
-
-```bash
-node scripts/sync-config.mjs
-```
-
-When ready to publish (`previewMode: false`), run:
-
-```bash
-node scripts/sync-config.mjs --verify-production
-```
-
-The verification script blocks production readiness if any required field still equals `"Pending"` or is empty.
+**Privacy & Security Notes:**
+- `udhyam certificate.pdf` is excluded via `.gitignore` and `.vercelignore` so the raw government PDF is not committed to GitHub or served publicly on Vercel.
+- GST fields are intentionally omitted because the business does not hold GST registration.
 
 ---
 
-## 2. Pending Information Checklist
+## 2. Optional / Google Ads Verification Confirmations Still Pending
 
-| Config Key (`business.config.json`) | Required Information | Source / Notes |
+Before running Google Ads Advertiser Verification or Business Operations Verification, confirm and update the remaining items in `business.config.json` and run `node scripts/sync-config.mjs --verify-ads`:
+
+| Config Key (`business.config.json`) | Required Information | Notes |
 | --- | --- | --- |
-| `legalEnterpriseName` | Legal registered enterprise name | Must match Udyam Registration Certificate verbatim |
-| `proprietorName` | Proprietor / authorized owner name | Must match Udyam Registration Certificate |
-| `udyamRegistrationNumber` | Official Udyam Registration Number | Format `UDYAM-XX-00-0000000`; copy directly from certificate |
-| `registeredAddress` | Complete street/building business address | Must match Udyam certificate and Google Ads verification profile |
-| `cityState` | City and State | e.g., City, State, India |
-| `pinCode` | 6-digit Indian PIN code | Must match registered business location |
-| `officialEmail` | Official business email address | Domain-matched business email recommended (avoid personal addresses if possible) |
-| `operatingHours` | Confirmed business operating hours | e.g., `Monday – Saturday, 9:00 AM – 7:00 PM` (do not invent hours) |
-| `serviceCoverageAreas` | Confirmed local service coverage areas | List only neighbourhoods/city zones actively served |
-| `inspectionAndVisitingCharges` | Inspection / visiting fee policy in INR | Confirm exact visiting fee rules, when waived/charged, and payment timing |
-| `repairWarrantyTerms` | Post-repair warranty / service terms | Confirm whether any workmanship or spare-part warranty applies, duration, and exclusions |
-| `serviceDeliveryModel` | Actual service delivery model | Confirm who receives enquiries, arranges visits, performs repairs (in-house vs. independent/partner technicians), collects payment, issues receipts, and resolves complaints |
-| `whatsappAvailable` | Whether `+91 9580659559` supports WhatsApp Business | Set to `true` only after verifying active WhatsApp support; otherwise telephone booking remains active |
-| `finalDomain` | Live HTTPS production domain | e.g., `https://www.yourdomain.in` (used in canonical tags, Open Graph URLs, JSON-LD, `sitemap.xml`, and `robots.txt`) |
-| `policyEffectiveDate` | Effective date for legal policy pages | Set the launch date before publishing Privacy Policy, Terms & Conditions, Refund Policy, and Disclaimer |
+| `proprietorName` | Legal proprietor name | Not printed on the Udyam certificate PDF; confirm exact legal name |
+| `operatingHours` | Confirmed operating hours | Currently displayed as `"Confirmed upon enquiry"` until hours are confirmed |
+| `serviceCoverageAreas` | Confirmed service coverage areas | Currently displayed as `"Confirmed upon enquiry"` until exact areas are confirmed |
+| `inspectionAndVisitingCharges` | Visiting / inspection fee terms (INR) | Confirm exact inspection fee rules and waiver conditions, if any |
+| `repairWarrantyTerms` | Repair / spare-part warranty terms | Confirm whether workmanship or spare-part warranty applies, duration, and exclusions |
+| `serviceDeliveryModel` | Actual service delivery model | Confirm in-house vs. independent/partner technicians, payment collection, receipt issuance, and complaint handling |
+| `whatsappAvailable` | WhatsApp support on `+91 9580659559` | Remains `false` (telephone booking active) until confirmed |
 
----
-
-## 3. Additional Pre-Launch Confirmations
-
-1. **Service Capability Confirmation:**
-   - Confirm whether AC installation/uninstallation is offered.
-   - Confirm whether Smart TV hardware diagnostics are supported.
-   - Confirm exact supported kitchen appliances (mixer grinders, induction cooktops, electric kettles, food processors, etc.).
-   - Confirm whether chimney deep-cleaning or motor replacement is performed directly.
-   - Confirm replacement part sourcing arrangements and customer approval steps.
-2. **Independent Service Provider Disclosure:**
-   - Confirm that Doorstep Appliances Repair operates strictly as an independent appliance repair provider with no manufacturer authorization.
-3. **Cancellation & Refund Terms:**
-   - Confirm cancellation rules before and after technician dispatch, inspection fee applicability, advance payment handling (if any), and actual refund processing timeline.
-4. **Optional Map & Analytics:**
-   - Provide `googleMapsEmbedUrl` only if the business has a verified customer-facing or registered location map to display. If the business operates purely as a doorstep service without walk-in reception, keep the explanation on `contact.html` accurate.
-   - Keep `analyticsEnabled: false` unless privacy-compliant tracking and consent updates are confirmed.
-5. **Google Ads Verification Consistency:**
-   - Ensure the legal entity name, address, phone number (`+91 9580659559`), and Udyam details match the Google Ads Advertiser / Business Operations Verification submission identically.
-   - If an external agency manages the website or Google Ads account, disclose the agency-client relationship accurately when requested by Google.
-   - Note: Completing these website checks improves operational transparency, but does not by itself guarantee Google Ads approval.
+**Phone Number Consistency Note:** Ensure phone details across your website (`+91 9580659559`) and Udyam record (`8957714541`) align with your Google Ads verification profile when requested.

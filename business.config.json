@@ -1,5 +1,5 @@
 {
-  "previewMode": true,
+  "indexingEnabled": true,
   "business": {
     "tradingName": "Doorstep Appliances Repair",
     "tagline": "Reliable Appliance Repair at Your Doorstep",
@@ -10,13 +10,13 @@
     "phoneDisplay": "+91 9580659559",
     "phoneHref": "tel:+919580659559",
     "phoneDigits": "919580659559",
-    "legalEnterpriseName": "Pending",
+    "legalEnterpriseName": "DOORSTEP APPLIANCES REPAIR",
     "proprietorName": "Pending",
-    "udyamRegistrationNumber": "Pending",
-    "registeredAddress": "Pending",
-    "cityState": "Pending",
-    "pinCode": "Pending",
-    "officialEmail": "Pending",
+    "udyamRegistrationNumber": "UDYAM-UP-71-0072510",
+    "registeredAddress": "Sitarampurwa, VTC: Phoolpur, PO: Phoolpur, Block: Sidhauli",
+    "cityState": "Sitapur, Uttar Pradesh",
+    "pinCode": "261302",
+    "officialEmail": "virendrakumar20052002@gmail.com",
     "operatingHours": "Pending",
     "serviceCoverageAreas": "Pending",
     "inspectionAndVisitingCharges": "Pending",
@@ -25,8 +25,8 @@
     "independentServiceProvider": true,
     "whatsappAvailable": false,
     "whatsappLink": "https://wa.me/919580659559",
-    "finalDomain": "Pending",
-    "policyEffectiveDate": "Pending",
+    "finalDomain": "https://doorstep-appliances-repair.vercel.app",
+    "policyEffectiveDate": "15 December 2026",
     "googleMapsEmbedUrl": "",
     "analyticsEnabled": false
   }

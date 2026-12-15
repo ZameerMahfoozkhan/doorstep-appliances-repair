@@ -266,7 +266,7 @@
       intro.style.fontSize = '0.92rem';
       intro.textContent = whatsappActive
         ? 'Review your request summary below and click "Continue to WhatsApp" to send it. An appointment is confirmed only after we review availability and respond.'
-        : 'Telephone booking is currently active while WhatsApp confirmation is pending. Please call ' + PHONE_DISPLAY + ' and share the summary below so we can check service availability and applicable charges.';
+        : 'Telephone booking is currently active. Please call ' + PHONE_DISPLAY + ' and share the summary below so we can check service availability and applicable charges.';
 
       var pre = document.createElement('pre');
       pre.className = 'form-result__summary';

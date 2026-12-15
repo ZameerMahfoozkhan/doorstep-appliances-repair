@@ -28,7 +28,7 @@ doorstep-appliances-repair/
 ├── business.config.json        # Centralized business configuration (confirmed + pending placeholders)
 ├── BUSINESS_DETAILS_REQUIRED.md# Pre-launch verification checklist
 ├── favicon.svg                 # Original SVG house + wrench favicon
-├── robots.txt                  # Disallows indexing while in development preview mode
+├── robots.txt                  # Controlled via indexingEnabled in business.config.json
 ├── sitemap.xml                 # XML sitemap for all 8 public pages
 └── vercel.json                 # Static cache and security headers for Vercel deployment
 ```
@@ -44,11 +44,14 @@ All pending legal, address, operational, and domain fields are centralized in `b
    ```bash
    node scripts/sync-config.mjs
    ```
-3. Before going live for Google Ads, set `"previewMode": false` in `business.config.json` and run:
+3. Validate production readiness and sync files across the project:
    ```bash
    node scripts/sync-config.mjs --verify-production
    ```
-   This verifies that no required fields remain `"Pending"`, enables search indexing (`index, follow` and `robots.txt` `Allow: /`), updates canonical URLs and `sitemap.xml` to `finalDomain`, and hides development preview notices.
+   To also check whether all optional Google Ads business-policy fields (`proprietorName`, `operatingHours`, `serviceCoverageAreas`, `inspectionAndVisitingCharges`, `repairWarrantyTerms`, `serviceDeliveryModel`) are populated:
+   ```bash
+   node scripts/sync-config.mjs --verify-ads
+   ```
 
 ---
 
@@ -60,4 +63,4 @@ All pending legal, address, operational, and domain fields are centralized in `b
   # or
   python -m http.server 8080
   ```
-- **Vercel deployment:** Deploy directly as a static project with no build framework required (`vercel.json` configures cache and security headers). Ensure `previewMode` remains `true` until all essential business details are finalized.
+- **Vercel deployment:** Deploy directly as a static project with no build framework required (`vercel.json` configures cache and security headers). Enable `"indexingEnabled": true` only once `finalDomain` and all operational details are finalized.

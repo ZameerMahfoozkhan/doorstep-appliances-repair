@@ -230,28 +230,6 @@ li {
   color: var(--text-secondary);
 }
 
-/* Development Preview Banner (shown only while previewMode is true) */
-.preview-banner {
-  background-color: #FEF3C7;
-  border-bottom: 1px solid #FCD34D;
-  color: #78350F;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  padding: 8px 0;
-}
-
-.preview-banner__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-
-.preview-banner strong {
-  color: #451A03;
-}
-
 /* Top Support Bar */
 .top-bar {
   background-color: var(--navy);
@@ -1298,15 +1276,6 @@ textarea.form-control {
   margin-bottom: 8px;
 }
 
-.map-placeholder {
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-md);
-  background-color: var(--bg);
-  padding: 28px 22px;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
 /* Footer */
 .site-footer {
   background-color: var(--navy-dark);
@@ -1381,6 +1350,19 @@ textarea.form-control {
 .footer-business__value {
   color: var(--white);
   font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.footer-business__value a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 2px;
+}
+
+.footer-business__value a:hover {
+  color: var(--orange);
+  text-decoration-color: var(--orange);
 }
 
 .footer-disclaimer {
